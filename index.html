@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Xgo GPS Link v100.0 — a connector that links to any GPS device you set up. Demo mode by default. No real GPS tracking, no live location invented.">
-<title>Xgo GPS Link v100.0 — Connect any GPS device</title>
+<title>Xgo GPS Link v1000.0 — Connect any GPS device</title>
 <style>
 /* --- v100.0 theme system: CSS variables, dark default, light via toggle --- */
 :root{
@@ -126,13 +126,40 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:16px;overflow
   .card{box-shadow:none;break-inside:avoid}
 }
 </style>
+
+<style id="xgo-spec-style">
+/* Xgo new specifications 28 Dec 2026: left scrolling icon rail, phone-first, no horizontal overflow */
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{padding-left:56px!important}
+img,svg,canvas,video,iframe{max-width:100%}
+input,select,textarea,button{max-width:100%}
+pre,table{max-width:100%}
+pre{overflow-x:auto}
+.xgo-spec-rail{position:fixed;left:0;right:auto;top:0;bottom:0;width:56px;flex-wrap:nowrap;border-top:0;background:#070b12;border-right:1px solid #1e3a2f;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;z-index:35;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.xgo-spec-rail button{width:46px;min-height:52px;flex:0 0 auto;background:#0d1520;color:#cfe8d8;border:1px solid #234632;border-radius:12px;cursor:pointer;font:inherit;font-size:18px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px}
+.xgo-spec-rail button small{font-size:8px;letter-spacing:.03em;color:#9fb8aa}
+.xgo-spec-rail button:hover,.xgo-spec-rail button:focus-visible{border-color:#5dff9a;outline:none}
+.xgo-spec-rail button.on{background:#14532d;border-color:#5dff9a;color:#fff}
+.xgo-spec-rail button.on small{color:#d7ffe0}
+body>nav:not(.xgo-spec-rail){left:56px!important}
+.tray{left:56px!important}
+.xgo-spec-limits{margin:10px;padding:10px 12px;background:#0a120d;color:#d7ffe0;border:1px solid #1e3a28;border-radius:12px;font-size:13px;line-height:1.45;max-width:calc(100% - 20px);overflow-wrap:break-word}
+.xgo-spec-limits strong{color:#5dff9a}
+.xgo-spec-limits p{margin:4px 0}
+[id]{scroll-margin-top:12px}
+@media print{.xgo-spec-rail{display:none!important}body{padding-left:0!important}body>nav:not(.xgo-spec-rail){left:0!important}}
+</style>
 </head>
 <body>
+<nav class="xgo-spec-rail" aria-label="Sections"><button type="button" data-target="" data-click="" aria-label="Top" class="on" aria-current="true"><span aria-hidden="true">⌂</span><small>Top</small></button><button type="button" data-target="setupCard" data-click="" aria-label="Setup"><span aria-hidden="true">⚙</span><small>Setup</small></button><button type="button" data-target="live-heading" data-click="" aria-label="Live"><span aria-hidden="true">◎</span><small>Live</small></button><button type="button" data-target="demo-log-heading" data-click="" aria-label="Log"><span aria-hidden="true">☰</span><small>Log</small></button><button type="button" data-target="how-heading" data-click="" aria-label="How"><span aria-hidden="true">ⓘ</span><small>How</small></button><button type="button" data-target="xgo-spec-limits" data-click="" aria-label="Help"><span aria-hidden="true">?</span><small>Help</small></button></nav>
+<section class="xgo-spec-limits" id="xgo-spec-limits" aria-label="Version, honest limits and privacy"><p><strong>Xgo GPS Link v1000.0</strong> — upgraded to the Xgo new specifications (28 Dec 2026): left scrolling icon rail, phone-first layout.</p><p><strong>Honest demo limits:</strong> Connector/demo only — this page does not track anyone by itself and shows no live GPS position unless you connect your own device/provider feed; demo data is simulated and the phone-GPS option never requests your location.</p><p><strong>Local / privacy:</strong> Profiles/keys you enter stay in this browser on this device; this page makes no network calls — only share a feed/key with a provider you chose.</p></section>
+
 <a class="skip-link" href="#main">Skip to main content</a>
 <header>
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
   <h1>Xgo GPS Link</h1>
-  <span class="badge">v100.0</span>
+  <span class="badge">v1000.0</span>
   <span class="badge demo" id="modeBadge">DEMO MODE</span>
   <button type="button" class="secondary theme-btn" id="themeBtn" style="margin-top:0;margin-left:auto;min-height:40px" aria-label="Switch between dark and light theme">Light theme</button>
   <span class="header-tag">Connect any GPS device — no tracker built in</span>
@@ -827,5 +854,15 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:16px;overflow
 })();
 </script>
 <footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
+<script id="xgo-spec-rail-js">
+(function(){var rail=document.querySelector('.xgo-spec-rail');if(!rail)return;
+function go(btn){rail.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);if(b===btn)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+var clickId=btn.getAttribute('data-click');if(clickId){var c=document.getElementById(clickId);if(c)try{c.click()}catch(e){}}
+var target=btn.getAttribute('data-target');
+if(!target){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){try{window.scrollTo(0,0)}catch(_){}}return}
+var el=document.getElementById(target);if(el){try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{el.scrollIntoView()}catch(_){}}}}
+rail.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){go(b)})});})();
+</script>
 </body>
 </html>
