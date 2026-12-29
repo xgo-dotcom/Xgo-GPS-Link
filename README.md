@@ -60,7 +60,7 @@ Only track your own vehicle, with the driver knowing about it. Only connect a GP
 
 ## Suggested price / repo
 
-- Suggested: US$19 if listed on Gumroad — unchanged.
+- Subscription only: A$20/month.
 - Suggested private GitHub repo: `Xgo-GPS-Link`.
 
 ## Testing
@@ -70,7 +70,7 @@ Only track your own vehicle, with the driver knowing about it. Only connect a GP
 
 ## Earlier versions
 
-- **v1.2 (13 Dec 2026) — Peak Performance upgrade:** faster load & smoother feel (backdrop blur kept on the sticky header only, solid card backgrounds, `content-visibility: auto`), demo pin drifting with `transform` instead of `style.left`, 4-second demo tick doing nothing while the tab is hidden, DOM nodes cached once at load. All features intact: 4 providers, Test connection, Demo mode by default, Save setup (local only), consent note, demo log. Demo only — no real GPS, no real vehicle location, nothing tracked. Suggested US$19 if listed.
+- **v1.2 (13 Dec 2026) — Peak Performance upgrade:** faster load & smoother feel (backdrop blur kept on the sticky header only, solid card backgrounds, `content-visibility: auto`), demo pin drifting with `transform` instead of `style.left`, 4-second demo tick doing nothing while the tab is hidden, DOM nodes cached once at load. All features intact: 4 providers, Test connection, Demo mode by default, Save setup (local only), consent note, demo log. Demo only — no real GPS, no real vehicle location, nothing tracked. Subscription A$20/month if listed.
 - **v1.1 (13 Dec 2026) — 2027-spec polish:** rounder (18px) glassy cards with soft shadows, tighter header with a neat SVG location-pin icon, tabular numbers on latitude / longitude / speed stats; new on-screen **Demo log · simulated entries only** panel (timestamped local demo entries, capped at 20, with a Clear button; session-only, not saved or sent anywhere); 44px touch targets, visible keyboard focus, responsive phone + desktop layout, no external resources; clearer privacy note in the footer. Honest limits unchanged.
 
 ---
@@ -93,3 +93,12 @@ Local upgrade to the Xgo new specifications; not published/pushed in this run. S
 - **How to use:** open `index.html` in a browser, use the left icon rail to jump between sections, and read the Help/limits note at the top. Run `node test.js` for the test suite.
 - **Guide/promo:** step-by-step guide (`guide.png`) and promo video (`promo.mp4`) are referenced where they exist in the GitHub package; they are not added locally in this run.
 - **Licence / permission rules:** All Rights Reserved © Joel Garland / Xgo (see `LICENSE`). Ask first / open an issue before coding, pull request only, at least 1 approval, and moelzy merges.
+
+## 👑 Subscribe — A$20/month (Stripe or PayPal, subscription only)
+
+- **Subscribe with Stripe — A$20/month:** live now — [subscribe safely on Stripe](https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00) (pay only on Stripe checkout).
+- **Subscribe with PayPal — A$20/month:** checkout being set up by the owner (not live yet, no payment taken here).
+- Subscription only — no one-off purchase. Software package + app included; cancel any time with Stripe (or PayPal once live).
+- Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
+- PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
+
